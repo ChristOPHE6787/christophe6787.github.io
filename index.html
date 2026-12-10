@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>My Career Pro</title>
+    <link href="./ressources/css/style.css" type="text/css" rel="stylesheet">
+  </head>  
+  <body>
+    
+    <h1> My Career Pro </h1>
+    <div class="top-buttons">
+      <button id="loginButton" class="button" onclick="showForm('loginForm')">Se connecter</button>
+      <button id="registerButton" class="button" onclick="showForm('registerForm')">s'incrire</button>
+    </div>
+
+    <form id="registerForm" style="display:none;">
+      <input type="text" id="registerName" placeholder="Name">
+      <input type="password" id="registerPassword" placeholder="Password">
+      <button type="submit">s'incrire</button>
+      <button  type="button" id="returnRegisterButton" class="button" onclick="showHome()">Retour</button>
+    </form>
+
+
+    <form id="loginForm" style="display:none;">
+      <input type="text" id="name" placeholder="Name">
+      <input type="password" id="password" placeholder="Password">
+      <button type="submit">Se connecter</button>
+      <button type="button" id="returnLoginButton" class="button" onclick="showHome()">Retour</button>
+    </form>
+
+    
+    <form id="companyForm" style="display:none;">
+      <input type="text" id="company" placeholder="Company">
+      <input type="text" id="year" placeholder="Year">
+      <input type="text" id="grossSalary" placeholder="Gross Salary">
+      <input type="text" id="netSalary" placeholder="Net Salary">
+      <button type="submit">Submit</button>
+    </form>
+    
+    <script>
+      function showForm(formId) {
+        document.getElementById(formId).style.display = 'block';
+        loginButton.style.display = 'none';
+        registerButton.style.display = 'none';
+      }
+
+      loginForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        window.alert('careerPro');
+        var name = document.getElementById('name').value;
+        var password = document.getElementById('password').value;
+        loginForm.style.display = 'none';
+        companyForm.style.display = 'block';
+        console.log({name, password});
+      });
+      companyForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        var company = document.getElementById('company').value;
+        var year = document.getElementById('year').value;
+        var grossSalary = document.getElementById('grossSalary').value;
+        var netSalary = document.getElementById('netSalary').value;
+      });
+
+      function showHome() {
+        registerForm.style.display = 'none';
+        loginForm.style.display = 'none';
+        companyForm.style.display = 'none';
+        loginButton.style.display = 'inline-block';
+        registerButton.style.display = 'inline-block';
+      }
+
+      
+    </script>
+  </body>
+</html>
+
+
+
